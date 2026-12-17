@@ -21,8 +21,8 @@ jobs:
           QUAY_PASSWORD: ${{secrets.QUAY_PASSWORD}}
         with:
           registry: quay.io
-          username: QUAY_USERNAME
-          password: QUAY_PASSWORD
+          username: $QUAY_USERNAME
+          password: $QUAY_PASSWORD
 
       - name: Extract metadata (tags, labels) for Docker
         uses: docker/metadata-action@v6
