@@ -3,7 +3,7 @@ name: Golang Docker Build
 on: push
 
 env:
-  CONTAINER_REPOSITORY: quay.io/<your-quay-username> # PUT YOUR OWN USERNAME HERE
+  CONTAINER_REPOSITORY: quay.io/michielsegers # PUT YOUR OWN USERNAME HERE
   CONTAINER_IMAGE: alm-workshop
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
         uses: docker/metadata-action@v6
         id: meta
         with:
-          images: quay.io/michielsegers/alm-workshop
+          images: ${{env.CONTAINER_REPOSITORY}}/${{env.CONTAINER_IMAGE}}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
