@@ -1,7 +1,8 @@
 name: Golang Docker Build
 
 on:
-  push:
+  release:
+    types: [published]
 
 env:
   CONTAINER_REPOSITORY: quay.io/michielsegers # PUT YOUR OWN USERNAME HERE
@@ -26,6 +27,8 @@ jobs:
         id: meta
         with:
           images: ${{env.CONTAINER_REPOSITORY}}/${{env.CONTAINER_IMAGE}}
+          tags: |
+            type = semver, pattern = version
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
