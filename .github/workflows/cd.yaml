@@ -1,14 +1,15 @@
 name: Release Application
 
 on:
-  # ADD YOUR TRIGGER HERE
-
+  push:
+    branches:
+      - main
 env:
-  # ADD YOUR ENVIRONMENT VARIABLES HERE
+  OPENSHIFT_TOKEN: ${{secrets.OPENSHIFT_TOKEN}}
 
 jobs:
   deploy:
-    if: # ADD YOUR CONDITION HERE
+    if: github.ref == 'refs/heads/main'
     environment: development
     runs-on: ubuntu-latest
     steps:
@@ -24,10 +25,10 @@ jobs:
       - name: Login OpenShift
         uses: redhat-actions/oc-login@v2
         with:
-          openshift_server_url: <<TODO>>
-          openshift_token: <<TODO>>
-          namespace: <<TODO>>
+          openshift_server_url: https://api.rm1.0a51.p1.openshiftapps.com:6443
+          openshift_token: $OPENSHIFT_TOKEN
+          namespace: michiel-segers-dev
 
       - name: Apply Openshift YAML
         run: |
-          # ADD YOUR COMMANDS HERE
+          oc apply -f infra/openshift.yaml
